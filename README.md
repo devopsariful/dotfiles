@@ -55,6 +55,14 @@ The scripts support Linux and other POSIX-like environments where Bash and
 Python 3 are available. Linux Mint-specific behavior has not been tested on a
 physical Mint installation; see [validation scope](docs/VALIDATION.md).
 
+## Documentation
+
+Start with the [executive summary](docs/EXECUTIVE_SUMMARY.md), then review the
+[implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) and
+[open acceptance checklist](docs/CHECKLIST.md). Resource status and unknowns
+are in the [inventory](docs/RESOURCE_INVENTORY.md) and
+[research register](docs/RESOURCE_RESEARCH.md).
+
 ## Local overrides and private data
 
 Keep private overrides in the ignored `local/` directory, and keep secrets in
