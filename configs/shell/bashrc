@@ -1,0 +1,4 @@
+# Optional examples for an interactive Bash session.
+# These are installed as an isolated reference file and are not auto-activated.
+alias ll='ls -alF'
+alias gs='git status --short --branch'

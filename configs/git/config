@@ -1,0 +1,3 @@
+# Optional Git defaults for review. This file is not activated automatically.
+[init]
+	defaultBranch = main

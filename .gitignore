@@ -1,0 +1,21 @@
+# Local, machine-specific overrides
+/local/
+*.local
+*.local.*
+
+# Credentials and private material
+*.env
+*.env.*
+!.env.example
+*.pem
+*.key
+id_*
+secrets/
+
+# Generated validation and editor files
+.coverage
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*.swo
