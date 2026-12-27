@@ -20,8 +20,8 @@ presence.
   `action_required` with no jobs; those revisions were not validated by
   Actions.
 - The workflow's current checkout reference is pinned to v4.2.2's commit.
-  Repository policy approval remains required before claiming CI acceptance
-  for the current revision.
+  The exact reason the run requires action is unknown; inspect the repository
+  Actions policy before claiming CI acceptance for the current revision.
 
 ## Not executed
 

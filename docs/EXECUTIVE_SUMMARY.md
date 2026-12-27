@@ -24,8 +24,8 @@ GitHub Actions workflow. No application is installed or activated by default.
 - GUI/browser workflows are preferred; no GUI tool has yet been approved as
   the universal desktop client.
 - GitHub Actions is the intended acceptance authority. The initial run passed
-  before the checkout action was pinned; runs with the immutable checkout
-  reference currently require repository action approval. See
+  before the checkout action was pinned; runs with the current immutable
+  checkout reference returned `action_required` before jobs started. See
   [validation](VALIDATION.md).
 
 ## Not complete

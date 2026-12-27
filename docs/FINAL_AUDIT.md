@@ -6,7 +6,7 @@ audit directive.
 
 | ID | Severity | Finding | Evidence / impact | Status |
 |---|---|---|---|---|
-| AUD-001 | HIGH | Current immutable checkout pin is blocked by Actions policy | Latest run concluded `action_required` with no jobs; CI did not validate current `main` | Open; requires repository action approval |
+| AUD-001 | HIGH | Current immutable checkout pin has not been validated by Actions | Latest run concluded `action_required` with no jobs; the reason is not confirmed | Open; inspect repository Actions policy/approval |
 | AUD-002 | MEDIUM | Resource pricing/license/version research is incomplete | Candidate register explicitly marks evidence unknown; recommendations cannot yet be trusted | Open |
 | AUD-003 | MEDIUM | Linux Mint compatibility not demonstrated | CI ran on Ubuntu runner; no physical Mint test | Open |
 | AUD-004 | MEDIUM | GUI operations stack is not selected or tested | Guides describe browser concepts, not validated application workflows | Open |
