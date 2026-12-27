@@ -6,20 +6,21 @@ has been comprehensively researched. The status column is conservative:
 
 | Candidate | Category | Provisional classification | Status | Evidence gap / next verification |
 |---|---|---|---|---|
-| Git | Local version control | Software is available without a hosted quota; exact license/version not recorded here | RESEARCH | Verify official license, current stable release, Mint package and GUI clients |
+| Git | Local version control | Software is available without a hosted quota; GitHub API license field reports `NOASSERTION` and no latest release object | RESEARCH | Verify official license text, current stable version, Mint package and GUI clients |
 | GitHub web | Hosted repository management | Hosted service; plan/limits can change | RESEARCH | Verify current plan, account requirements, export and availability |
-| GitHub Actions | CI | Hosted service; quota/plan limits can change | RESEARCH | Verify billing, minutes and policy for this repository |
-| GitHub Codespaces | Browser IDE | Hosted free tier/limits must be verified | RESEARCH | Verify current quota, account, persistence and export |
+| GitHub Copilot Free | AI assistant | Free tier: limited chat/agent usage and 2,000 completions/month on official plan page (checked 2026-12-27) | RESEARCH | Verify eligibility and billing controls; never use as essential dependency |
+| GitHub Actions | CI | Public standard runners and self-hosted runners are free; private hosted usage draws from included compute and may be billed after allowance (checked 2026-12-27) | RESEARCH | Verify current billing and repository action policy |
+| GitHub Codespaces | Browser IDE | Individual free quota: 120 core-hours and 15 GB storage/month, then pay-as-you-go (checked 2026-12-27) | RESEARCH | Verify current quota, account, persistence and export |
 | MCP | Integration protocol | Protocol; individual servers have separate license and risk | RESEARCH | Verify current specification and each server independently |
-| Podman | Containers | Candidate local/self-hosted software | EXPERIMENTAL | License/release, Mint support, GUI and security boundary unverified |
-| Distrobox | Development environment | Candidate local software | EXPERIMENTAL | License/release, GUI complexity and sandbox properties unverified |
-| Bruno | API GUI | Candidate desktop application | RESEARCH | Verify license/edition, release, package integrity and offline use |
-| DBeaver Community | Database GUI | Candidate community edition | RESEARCH | Verify license/feature boundary, release, telemetry and package source |
-| VSCodium | Editor | Candidate open-source distribution | RESEARCH | Verify license/release, extension marketplace, telemetry and package source |
-| Continue | AI editor integration | Model/provider costs vary | EXPERIMENTAL | Verify current license, model requirements, telemetry and permissions |
-| OpenHands | AI coding agent | Execution-capable agent | EXPERIMENTAL | Verify license, hosting/model costs, sandbox and filesystem/network scope |
-| Portainer | Container GUI | Edition/service terms must be distinguished | RESEARCH | Verify Community vs paid features, license, architecture and exposure |
-| n8n | Workflow automation | Self-hosting and commercial terms need distinction | RESEARCH | Verify license, usage rights, hosted pricing and update/security model |
+| Podman | Containers | Apache-2.0; latest release API: `v6.2.1` (2026-11-24) | EXPERIMENTAL | Mint support, GUI and sandbox boundary unverified |
+| Distrobox | Development environment | GPL-3.0 per GitHub API; `2.0.0` (2026-12-25) | EXPERIMENTAL | CLI-heavy; GUI complexity and isolation unverified |
+| Bruno | API GUI | MIT per GitHub API; `v4.4.0` (2026-11-24) | RESEARCH | Verify edition terms, package integrity and offline use |
+| DBeaver Community | Database GUI | Apache-2.0 per GitHub API; `26.3.1` (2026-12-20) | RESEARCH | Verify feature boundary, telemetry and package source |
+| VSCodium | Editor | MIT per GitHub API; `1.143.17232` (2026-10-28) | RESEARCH | Audit extension marketplace, telemetry and update source |
+| Continue | AI editor integration | Apache-2.0 per GitHub API; `v2.0.0-vscode` (2026-06-19); model/provider costs vary | EXPERIMENTAL | Verify current model requirements, telemetry and permissions |
+| OpenHands | AI coding agent | MIT per GitHub API; `v1.60.0` (2026-12-24) | EXPERIMENTAL | Verify hosting/model costs and sandbox/filesystem/network scope |
+| Portainer | Container GUI | Zlib per GitHub API; `2.45.6` (2026-12-17) | RESEARCH | Distinguish Community vs paid features and assess exposure |
+| n8n | Workflow automation | GitHub API license field `NOASSERTION`; `n8n@3.7.6` (2026-12-24) | RESEARCH | Review license text, usage rights, hosted pricing and security |
 
 No candidate in this table is an approved core installation. See
 [resource research](RESOURCE_RESEARCH.md) and

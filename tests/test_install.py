@@ -55,6 +55,19 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(restored.returncode, 0, restored.stderr)
             self.assertEqual(target.read_text(), "user content\n")
 
+    def test_refuses_symlinked_configuration_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            home = base / "home"
+            external = base / "external"
+            home.mkdir()
+            external.mkdir()
+            (home / ".config").symlink_to(external, target_is_directory=True)
+            result = self.run_script(INSTALLER, home)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("symlinked directory", result.stderr)
+            self.assertFalse((external / "devopsariful").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

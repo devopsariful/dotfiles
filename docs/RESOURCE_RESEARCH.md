@@ -1,27 +1,33 @@
 # Initial resource research register
 
 Research date for this register: 2026-12-27. This is a cautious starting
-register, not a full ecosystem census. Claims below are limited to the
-categories that can be supported without current official-source verification;
-unknown fields remain explicit and must be checked before adoption.
+register, not a full ecosystem census. Release metadata below was read from
+the official GitHub repository API on this date. Hosted pricing was checked
+against the linked official GitHub pages. Other pricing, permissions, platform
+support, and security fields remain unknown unless stated.
 
-| Candidate | Category | Initial status | Pricing/license/version evidence | GUI and platform | Decision |
+| Candidate | Category | Pricing class | License / latest stable release (2026-12-27) | GUI/platform | Decision |
 |---|---|---|---|---|---|
-| Git | Version control | Open-source software; local use does not require a hosted account | Exact current version/license not audited here | GUI clients are separate; Linux Mint support expected but not tested here | Optional base capability; verify distro package |
-| GitHub | Hosted repository platform | Hosted service; not the only way to store Git repositories | Current plan/quota terms not audited here | Browser access; account required for account operations | Optional collaboration; not an always-free dependency |
-| GitHub Actions | CI service | Hosted service; usage and plan limits can change | Current quota/pricing not audited here | Browser workflow results; GitHub account/repository required | Acceptance authority for this repository, not a local runtime dependency |
-| Podman | Container tooling | Candidate for local/self-hosted use | Current license/release not audited here | Linux GUI options are separate; Mint compatibility not tested | Experimental until validation and an interface are selected |
-| Distrobox | Development environments | Candidate built on container tooling | Current license/release not audited here | Primarily command-line; Linux-specific | Optional/experimental, not GUI-first core |
-| Bruno | API client | Candidate desktop API client | Current license, edition terms, and release not audited here | GUI candidate; Linux package support must be verified | Research further before recommendation |
-| DBeaver Community | Database client | Candidate community edition | Current license and edition boundaries not audited here | Desktop GUI candidate; Linux packages available per upstream claim, not independently tested here | Research further before recommendation |
-| VSCodium | Editor | Candidate open-source desktop editor | Current license/release and extension marketplace terms not audited here | Desktop GUI; Linux builds are an upstream-supported target, not Mint-tested here | Optional; inspect extension telemetry and supply chain |
-| Continue | AI coding assistant | Candidate open-source integration; hosted model usage may cost money | Current license, plans, and model dependencies not audited here | Editor integration; GUI available through IDE | Experimental; do not assume model calls are free |
-| OpenHands | AI coding agent | Candidate agent platform with execution capabilities | Current license, hosting costs, and release not audited here | UI/cloud and local deployment details need current verification | Not core; sandbox and permissions require security review |
-| Model Context Protocol | Integration protocol | Open protocol ecosystem | Specification and implementations have separate licenses and terms | Client/server availability varies | Protocol is not a security boundary; evaluate each server independently |
+| Git | Version control | Local software; no hosting quota for local use | GitHub API reports `NOASSERTION`; latest release endpoint returned no release | GUI clients separate; Mint not tested | Research exact license/version; optional |
+| GitHub Copilot Free | AI coding assistant | FREE TIER / LIMITED: official page lists 2,000 completions monthly and limited chat/agent usage | Hosted product; no repository license applies | Browser/IDE integrations; account required | Optional only; never an essential dependency |
+| GitHub Actions | CI service | FREE WITH LIMITATIONS: standard hosted runners in public repositories and self-hosted runners are free; private repository usage draws from plan compute allowances and can incur charges | Hosted product; no repository license applies | Browser results; account and cloud service required | Requested acceptance gate; monitor quota and policy |
+| GitHub Codespaces | Browser IDE | FREE TIER: individual account page lists 120 core-hours and 15 GB storage monthly, then pay-as-you-go | Hosted product; no repository license applies | Browser and IDE clients; account/cloud required | Convenience only; not core |
+| Podman | Container tooling | Candidate local/self-hosted software; hosted-service pricing not applicable to local use | Apache-2.0; `v6.2.1`, 2026-11-24 | GUI is separate; Mint not tested | Experimental pending sandbox and usability review |
+| Distrobox | Development environments | Candidate local software | GitHub API: GPL-3.0; `2.0.0`, 2026-12-25 | Primarily CLI; Linux; not GUI-first | Experimental |
+| Bruno | API client | Exact current pricing and edition boundary not confirmed | MIT; `v4.4.0`, 2026-11-24 | Desktop GUI candidate; Mint/package integrity unverified | Research further |
+| DBeaver Community | Database client | Community edition; exact commercial feature boundary not audited | Apache-2.0; `26.3.1`, 2026-12-20 | Desktop GUI candidate; Mint not tested | Research further |
+| VSCodium | Editor | Distribution pricing not audited; extension services may have separate terms | MIT; `1.143.17232`, 2026-10-28 | Desktop GUI; Mint not tested | Optional candidate; audit extensions and update channel |
+| Continue | AI coding assistant | Model/API usage may be paid; current plan terms not audited | Apache-2.0; `v2.0.0-vscode`, 2026-06-19 | IDE integration; account/model depends on provider | Experimental; do not assume inference is free |
+| OpenHands | AI coding agent | Hosting/model costs and terms not audited | MIT; `v1.60.0`, 2026-12-24 | Hosted/local options; GUI and security scope not fully tested | Not core; evaluate in a disposable sandbox |
+| Portainer | Container GUI | Edition/pricing boundaries not audited | Zlib; `2.45.6`, 2026-12-17 | Web UI; Mint deployment not tested | Research further |
+| n8n | Workflow automation | Hosted plan has commercial terms; exact current tier not audited | GitHub API reports `NOASSERTION`; `n8n@3.7.6`, 2026-12-24 | Web UI; self-hosting has operational cost | Do not call open-source/always-free without license review |
+| Model Context Protocol | Integration protocol | Specification itself is not a hosted quota; individual services vary | GitHub API reports `NOASSERTION`; latest dated release `2026-07-28` | Client/server-dependent | Protocol is not a security boundary |
 
 Before elevating a candidate to CORE, record official project and repository
 URLs, license, current stable release/date, pricing and limits, account/API
 requirements, cloud dependencies, Mint version/architecture support, GUI and
 browser access, resource use, maintenance evidence, security model, lock-in,
 alternatives, and a research timestamp. Consult primary sources listed in
-[references](REFERENCES.md). `UNKNOWN` means no claim is made.
+[references](REFERENCES.md). `UNKNOWN` means no claim is made. Release tags and
+metadata are not a substitute for reviewing each project's license text,
+supported architectures, security advisories, and full commercial terms.

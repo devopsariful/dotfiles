@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,17 @@ class RepositoryTests(unittest.TestCase):
         ):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file())
+
+    def test_local_markdown_links_resolve(self):
+        for source in ROOT.rglob("*.md"):
+            content = source.read_text()
+            for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
+                if target.startswith(("https://", "http://", "mailto:", "#")):
+                    continue
+                path = target.split("#", 1)[0]
+                if path:
+                    with self.subTest(source=source.relative_to(ROOT), target=target):
+                        self.assertTrue((source.parent / path).exists())
 
 
 if __name__ == "__main__":
