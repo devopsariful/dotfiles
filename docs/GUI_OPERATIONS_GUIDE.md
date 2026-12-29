@@ -10,9 +10,11 @@
 4. Open a pull request when working on a branch. Read the **Checks** status
    and inspect failures before merging.
 
-The repository currently uses direct pushes to `main` during initial setup.
-Use a branch and pull request once branch policy and the Actions workflow are
-available and accepted.
+Use a branch and pull request for changes. The workflow exists, but its
+push-triggered startup is currently unreliable and branch protections have
+not been confirmed. Do not assume a pull request is protected until its
+**Checks** tab shows the expected successful validation and the repository's
+branch policy is reviewed.
 
 ## Run the optional configuration helper
 

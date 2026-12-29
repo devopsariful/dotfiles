@@ -27,10 +27,11 @@ not make the exposed credential safe.
 
 ## Repository automation
 
-No GitHub Actions workflow is currently present. When one is added, keep
-permissions minimal and pin third-party actions to verified commit SHAs
-before using them for privileged operations. Review all changes and actual CI
-results before merging.
+The repository has a read-only GitHub Actions workflow with
+`contents: read` permissions and a third-party action pinned to a commit SHA.
+Its manual run passed on the current `main` commit, but its latest
+push-triggered run failed before any job began. Keep permissions minimal and
+review actual CI results before merging; see [validation evidence](VALIDATION.md).
 
 ## Local installation
 

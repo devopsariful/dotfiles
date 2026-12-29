@@ -23,10 +23,10 @@ GitHub Actions workflow. No application is installed or activated by default.
   connection.
 - GUI/browser workflows are preferred; no GUI tool has yet been approved as
   the universal desktop client.
-- GitHub Actions is the intended acceptance authority. The initial run passed
-  before the checkout action was pinned; runs with the current immutable
-  checkout reference returned `action_required` before jobs started. See
-  [validation](VALIDATION.md).
+- GitHub Actions is the intended acceptance authority. A manual run on the
+  current `main` commit passed, but the latest push-triggered run failed
+  before a job began. Push and pull-request acceptance are not established;
+  see [validation](VALIDATION.md).
 
 ## Not complete
 
@@ -34,3 +34,6 @@ The resource inventory is deliberately preliminary. Full primary-source
 pricing, license, version, maintenance, resource-use, Linux Mint, and security
 audits remain open. No physical Linux Mint deployment, VM sandbox, GUI
 application catalog, or complete independent final audit has been performed.
+The current GitHub session also cannot read the membership or administrative
+settings for the named organizations; this is a session-permission limit, not
+evidence about the user's own access.

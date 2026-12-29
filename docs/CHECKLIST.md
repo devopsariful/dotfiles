@@ -13,13 +13,19 @@
 
 ## Open acceptance work
 
-- [ ] Resolve GitHub Actions action-policy approval for the immutable checkout reference
-- [ ] Run the current `main` commit successfully in GitHub Actions
+- [ ] Confirm push- and pull-request-triggered Actions runs start and pass
+      with the immutable checkout reference; the manual run passed, but the
+      latest push run did not start a job
+- [ ] Determine why earlier push runs returned `action_required` and the
+      latest push run returned `startup_failure`
 - [ ] Complete the resource survey and primary-source license/pricing audit
 - [ ] Audit the repository license and choose one with owner authorization
 - [ ] Inspect and test a real Linux Mint target without collecting personal data
 - [ ] Select and verify GUI-first applications
 - [ ] Implement a tested disposable sandbox design
 - [ ] Complete AI/MCP integrations and role/skill coverage
+- [ ] Review personal account 2FA and recovery settings
+- [ ] Confirm the user's admin role and review impact before changing any
+      settings for `cpintlORG`, `zsdotcom`, or `zarishhealth`
 - [ ] Test fresh, existing, interrupted, offline, and restore scenarios on Mint
 - [ ] Complete independent final audit and unresolved-findings report

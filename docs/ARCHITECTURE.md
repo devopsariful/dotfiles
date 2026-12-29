@@ -29,8 +29,9 @@ official sources before promoting a resource to the recommended stack.
 
 ## Change lifecycle
 
-Changes should be proposed through GitHub and reviewed. The intended
-acceptance authority is a passing GitHub Actions workflow, but no workflow is
-currently present. Offline tests are available locally; they are not a
-substitute for Actions, Linux Mint compatibility testing, or manual security
-review. Do not report unexecuted checks as passing.
+Changes should be proposed through GitHub and reviewed. The intended acceptance authority is a passing GitHub Actions workflow. A
+read-only workflow exists, and its latest manual run passed on the current
+`main` commit. The latest push-triggered run failed before any job began, so
+push and pull-request acceptance remain unconfirmed. Offline tests are
+available locally; they are not a substitute for Actions, Linux Mint
+compatibility testing, or manual security review. Do not report unexecuted checks as passing.

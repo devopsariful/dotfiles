@@ -22,7 +22,8 @@ namespace.
 The installer does not back up the repository, full home directory,
 credentials, browser data, application state, or operating system. Keep a
 separate user-controlled backup using a GUI backup application or other
-trusted process. Never put that backup in this public repository.
+trusted process. Never put that backup in this repository, regardless of its
+current visibility.
 
 ## Limitations
 

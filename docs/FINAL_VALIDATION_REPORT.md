@@ -1,4 +1,4 @@
-# Initial validation report
+# Validation report
 
 ## Local validation
 
@@ -8,20 +8,40 @@ On 2026-12-27, the following completed successfully in the repository clone:
 - `python3 -m unittest discover -s tests -v` — six tests passed
 - `git diff --check`
 
+On 2026-12-29, after the documentation corrections in this worktree:
+
+- `bash -n scripts/install.sh scripts/restore.sh`
+- `python3 -m unittest discover -s tests -v` — eight tests passed
+- `git diff --check`
+
+These are local results for this worktree. They do not validate these
+documentation changes in GitHub Actions.
+
 The tests cover dry-run non-mutation, scoped install, idempotence, backup and
 restore, basic configuration hygiene, expected documentation, and workflow
 presence.
 
 ## GitHub Actions
 
-- Commit `e49d485c58894119704e558e8ecb1d61fa6a57c0`: workflow passed using
-  `actions/checkout@v4`.
-- Subsequent commits using immutable checkout commit references returned
-  `action_required` with no jobs; those revisions were not validated by
-  Actions.
-- The workflow's current checkout reference is pinned to v4.2.2's commit.
-  The exact reason the run requires action is unknown; inspect the repository
-  Actions policy before claiming CI acceptance for the current revision.
+Observed on 2026-12-29:
+
+- Current `main` commit `ca35989531a49cf32f53c5082c9dc3e51218e56c`:
+  manually dispatched run [52128147065](https://github.com/devopsariful/dotfiles/actions/runs/52128147065)
+  completed successfully. Checkout, shell syntax, and offline-test steps all
+  passed.
+- A push-triggered run for the same commit,
+  [52126249936](https://github.com/devopsariful/dotfiles/actions/runs/52126249936),
+  ended `startup_failure` with no jobs. The cause is unknown.
+- Earlier push runs with the immutable checkout reference ended
+  `action_required`; a manual run later succeeded with that same reference.
+- The current workflow pins `actions/checkout` to commit
+  `11bd71901bbe5b1630ceea73d27597364c9af683`. This GitHub session received
+  HTTP 403 when reading repository Actions policy, so the policy cause could
+  not be checked.
+
+The successful manual run proves that one dispatch on that commit worked; it
+does not prove push or pull-request trigger reliability, nor does it validate
+changes made after that commit.
 
 ## Not executed
 
