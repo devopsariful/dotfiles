@@ -29,9 +29,10 @@ not make the exposed credential safe.
 
 The repository has a read-only GitHub Actions workflow with
 `contents: read` permissions and a third-party action pinned to a commit SHA.
-Its manual run passed on the current `main` commit, but its latest
-push-triggered run failed before any job began. Keep permissions minimal and
-review actual CI results before merging; see [validation evidence](VALIDATION.md).
+The latest recorded push and pull-request checks passed on 2026-12-29.
+Earlier workflow startup failures remain unexplained. Keep permissions
+minimal and review actual CI results before merging; see
+[validation evidence](VALIDATION.md).
 
 ## Local installation
 

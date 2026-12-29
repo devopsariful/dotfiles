@@ -38,8 +38,17 @@ bash scripts/restore.sh "$HOME/.local/state/devopsariful-dotfiles/backups/BACKUP
 
 Restore is restricted to backups under the dedicated state directory and
 targets under `~/.config/devopsariful/`. Inspect the selected backup before
-restoring. The sample shell and Git files are not automatically sourced or
-activated; users decide whether and how to use them.
+restoring. Preview it first:
+
+```sh
+bash scripts/restore.sh --dry-run "$HOME/.local/state/devopsariful-dotfiles/backups/BACKUP_NAME"
+```
+
+The helper refuses symlinked configuration paths. The sample shell and Git
+files are not automatically sourced or activated; users decide whether and
+how to use them. Before changing files, restore saves the current managed
+files in a separate backup folder and reports where to find it if you need to
+undo the operation.
 
 ## Limits
 

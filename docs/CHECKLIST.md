@@ -10,14 +10,14 @@
 - [x] Read-only GitHub Actions workflow
 - [x] Initial Copilot instructions, agent profiles, and skills
 - [x] Security and research gaps disclosed
+- [x] Restore refuses symlinked config paths, previews changes, and saves an
+      undo backup; verified with temporary-home tests
 
 ## Open acceptance work
 
-- [ ] Confirm push- and pull-request-triggered Actions runs start and pass
-      with the immutable checkout reference; the manual run passed, but the
-      latest push run did not start a job
-- [ ] Determine why earlier push runs returned `action_required` and the
-      latest push run returned `startup_failure`
+- [x] Confirm push- and pull-request-triggered Actions runs start and pass
+      with the immutable checkout reference (observed on 2026-12-29)
+- [ ] Keep checking Actions results for each future pull request and main push
 - [ ] Complete the resource survey and primary-source license/pricing audit
 - [ ] Audit the repository license and choose one with owner authorization
 - [ ] Inspect and test a real Linux Mint target without collecting personal data

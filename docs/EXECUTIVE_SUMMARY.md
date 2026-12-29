@@ -23,10 +23,10 @@ GitHub Actions workflow. No application is installed or activated by default.
   connection.
 - GUI/browser workflows are preferred; no GUI tool has yet been approved as
   the universal desktop client.
-- GitHub Actions is the intended acceptance authority. A manual run on the
-  current `main` commit passed, but the latest push-triggered run failed
-  before a job began. Push and pull-request acceptance are not established;
-  see [validation](VALIDATION.md).
+- GitHub Actions is the intended acceptance authority. The setup-guide
+  change's pull-request run and the push run on its merged commit passed.
+  Earlier startup failures remain unexplained, but push and pull-request
+  checks have since succeeded; see [validation](VALIDATION.md).
 
 ## Not complete
 

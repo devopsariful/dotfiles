@@ -54,6 +54,11 @@ class InstallerTests(unittest.TestCase):
             restored = self.run_script(RESTORE, home, str(backups[0]))
             self.assertEqual(restored.returncode, 0, restored.stderr)
             self.assertEqual(target.read_text(), "user content\n")
+            self.assertIn("Pre-restore backup for undo:", restored.stdout)
+            rollback = next(home.glob(".local/state/devopsariful-dotfiles/backups/*-restore-*"))
+            undone = self.run_script(RESTORE, home, str(rollback))
+            self.assertEqual(undone.returncode, 0, undone.stderr)
+            self.assertEqual(target.read_bytes(), (ROOT / "configs/shell/bashrc").read_bytes())
 
     def test_refuses_symlinked_configuration_root(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,6 +72,95 @@ class InstallerTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("symlinked directory", result.stderr)
             self.assertFalse((external / "devopsariful").exists())
+
+    def test_restore_refuses_symlinked_configuration_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            home = base / "home"
+            external = base / "external"
+            backup = home / ".local/state/devopsariful-dotfiles/backups/test-backup"
+            saved = backup / "files/.config/devopsariful/shell/bashrc"
+            saved.parent.mkdir(parents=True)
+            external.mkdir()
+            (home / ".local/state/devopsariful-dotfiles/backups").mkdir(
+                parents=True, exist_ok=True
+            )
+            (home / ".config").symlink_to(external, target_is_directory=True)
+            saved.write_text("restored content\n")
+            (backup / "manifest.tsv").write_text(
+                "present\t.config/devopsariful/shell/bashrc\n"
+            )
+
+            result = self.run_script(RESTORE, home, str(backup))
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("symlinked configuration directory", result.stderr)
+            self.assertFalse((external / "devopsariful").exists())
+
+    def test_restore_refuses_symlink_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            external = home / "external-file"
+            target = home / ".config/devopsariful/shell/bashrc"
+            backup = home / ".local/state/devopsariful-dotfiles/backups/test-backup"
+            saved = backup / "files/.config/devopsariful/shell/bashrc"
+            target.parent.mkdir(parents=True)
+            saved.parent.mkdir(parents=True)
+            external.write_text("external user content\n")
+            target.symlink_to(external)
+            saved.write_text("restored content\n")
+            (backup / "manifest.tsv").write_text(
+                "present\t.config/devopsariful/shell/bashrc\n"
+            )
+
+            result = self.run_script(RESTORE, home, str(backup))
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Refusing to replace symlink", result.stderr)
+            self.assertEqual(external.read_text(), "external user content\n")
+            self.assertTrue(target.is_symlink())
+
+    def test_restore_dry_run_does_not_change_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            target = home / ".config/devopsariful/shell/bashrc"
+            backup = home / ".local/state/devopsariful-dotfiles/backups/test-backup"
+            saved = backup / "files/.config/devopsariful/shell/bashrc"
+            target.parent.mkdir(parents=True)
+            saved.parent.mkdir(parents=True)
+            target.write_text("current content\n")
+            saved.write_text("previous content\n")
+            (backup / "manifest.tsv").write_text(
+                "present\t.config/devopsariful/shell/bashrc\n"
+            )
+
+            result = self.run_script(RESTORE, home, "--dry-run", str(backup))
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Would restore", result.stdout)
+            self.assertEqual(target.read_text(), "current content\n")
+            self.assertFalse(any(backup.parent.glob("*-restore-*")))
+
+    def test_restore_undo_preserves_files_removed_by_restore(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            target = home / ".config/devopsariful/shell/bashrc"
+            backup = home / ".local/state/devopsariful-dotfiles/backups/test-backup"
+            target.parent.mkdir(parents=True)
+            backup.mkdir(parents=True)
+            target.write_text("current user content\n")
+            (backup / "manifest.tsv").write_text(
+                "absent\t.config/devopsariful/shell/bashrc\n"
+            )
+
+            restored = self.run_script(RESTORE, home, str(backup))
+
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertFalse(target.exists())
+            rollback = next(home.glob(".local/state/devopsariful-dotfiles/backups/*-restore-*"))
+            undone = self.run_script(RESTORE, home, str(rollback))
+            self.assertEqual(undone.returncode, 0, undone.stderr)
+            self.assertEqual(target.read_text(), "current user content\n")
 
 
 if __name__ == "__main__":

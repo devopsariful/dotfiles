@@ -17,35 +17,44 @@ On 2026-12-29, after the documentation corrections in this worktree:
 These are local results for this worktree. They do not validate these
 documentation changes in GitHub Actions.
 
+On the restore-safety change branch, local validation completed:
+
+- `bash -n scripts/install.sh scripts/restore.sh`
+- `python3 -m unittest discover -s tests -v` — twelve tests passed, including
+  restore dry-run, symlink refusal, and rollback of the restore operation
+- `git diff --check`
+
+The pull-request and merged-push Actions runs are the acceptance evidence for
+this restore-safety change; this report is a dated checkpoint and does not
+self-update on future pushes.
+
 The tests cover dry-run non-mutation, scoped install, idempotence, backup and
 restore, basic configuration hygiene, expected documentation, and workflow
 presence.
 
-## GitHub Actions
+## GitHub Actions baseline
+
+The current workflow pins `actions/checkout` to commit
+`11bd71901bbe5b1630ceea73d27597364c9af683` and grants read-only repository
+content access.
 
 Observed on 2026-12-29:
 
-- Current `main` commit `ca35989531a49cf32f53c5082c9dc3e51218e56c`:
-  manually dispatched run [52128147065](https://github.com/devopsariful/dotfiles/actions/runs/52128147065)
-  completed successfully. Checkout, shell syntax, and offline-test steps all
+- The setup-guide pull-request run
+  [52494953111](https://github.com/devopsariful/dotfiles/actions/runs/52494953111)
+  passed on head `d5c6a7862084d1900b41c33068df9f08a572a8ce`.
+- The push run on merged `main` commit
+  `65fc32fc6d9e2956748e35d3a936569833bbc2e4`,
+  [52495453386](https://github.com/devopsariful/dotfiles/actions/runs/52495453386),
   passed.
-- A push-triggered run for the same commit,
-  [52126249936](https://github.com/devopsariful/dotfiles/actions/runs/52126249936),
-  ended `startup_failure` with no jobs. The cause is unknown.
-- Earlier push runs with the immutable checkout reference ended
-  `action_required`; a manual run later succeeded with that same reference.
-- The current workflow pins `actions/checkout` to commit
-  `11bd71901bbe5b1630ceea73d27597364c9af683`. This GitHub session received
-  HTTP 403 when reading repository Actions policy, so the policy cause could
-  not be checked.
+- Earlier commits had push runs return `action_required` or
+  `startup_failure`; their cause is unknown.
 
-The successful manual run proves that one dispatch on that commit worked; it
-does not prove push or pull-request trigger reliability, nor does it validate
-changes made after that commit.
+This is a dated evidence checkpoint, not a live status page. Verify the
+Actions result for each new pull request and the corresponding push to `main`.
 
 ## Not executed
 
 No physical Linux Mint deployment, VM/container sandbox test, GUI usability
 test, external resource pricing audit, MCP server evaluation, full backup
 drill, CodeQL scan, or independent final security review has been completed.
-This report must be updated with actual evidence as those checks are performed.

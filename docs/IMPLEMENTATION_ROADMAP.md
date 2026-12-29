@@ -6,11 +6,10 @@
 installer and restore helper, temporary-home tests, minimal Actions workflow,
 and initial security/architecture documentation.
 
-**Acceptance caveat:** a manual Actions run passed on the current `main`
-commit with the immutable checkout pin. The latest push-triggered run for
-that commit failed before jobs started, and earlier push runs returned
-`action_required`. The cause is unknown; verify push and pull-request triggers
-without weakening the pin.
+**Acceptance evidence:** a pull-request run and the push run on its merged
+commit passed with the immutable checkout pin on 2026-12-29. Earlier push
+failures remain unexplained; continue requiring passing checks and do not
+weaken the immutable pin to work around an unknown failure.
 
 ## Phase 2 — Complete evidence-based resource research
 

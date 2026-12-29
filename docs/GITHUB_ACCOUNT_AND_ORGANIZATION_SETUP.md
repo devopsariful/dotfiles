@@ -6,8 +6,9 @@ changed.
 ## What this session could verify
 
 - `devopsariful/dotfiles` is currently a private repository.
-- A manual Actions validation run passed on the current `main` commit. The
-  latest push-triggered run for that same commit failed before a job started.
+- The setup-guide change passed its pull-request Actions check and the push
+  check on its merged `main` commit. Earlier runs had startup failures, but
+  the latest recorded push and pull-request checks passed.
 - This session's GitHub connection returned HTTP 403 when asked for
   organization membership and administrative settings for `cpintlORG`,
   `zsdotcom`, and `zarishhealth`. That is a limit of this session's access;
