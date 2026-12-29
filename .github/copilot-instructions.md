@@ -18,3 +18,8 @@
   for any helper that changes files.
 - Run the focused tests and validation workflow for changes. Never report a
   check as passing without actual evidence.
+- For questions about software libraries or APIs, use the project's declared
+  version when available and consult Context7 only when the user has started
+  that optional server. Context7 is an external documentation source, not a
+  guarantee of correctness or a software update mechanism. Never send private
+  data or secrets to it.
