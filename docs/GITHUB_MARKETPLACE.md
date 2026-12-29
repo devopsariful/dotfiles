@@ -11,7 +11,7 @@ features only when their actual plan and quota are verified. Never grant
 organization-wide access for a personal workflow without a clear need.
 
 The only GitHub integration currently implemented is the repository's
-read-only validation workflow. Runs using its current immutable action
-reference returned `action_required` before jobs started; the exact policy
-reason has not been confirmed. See
+read-only validation workflow. A manual run passed on the current `main`
+commit; the latest push-triggered run failed before any job began. Earlier
+push runs returned `action_required`. The reason is not confirmed. See the
 [validation report](VALIDATION.md).

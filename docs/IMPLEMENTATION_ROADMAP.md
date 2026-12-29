@@ -6,9 +6,10 @@
 installer and restore helper, temporary-home tests, minimal Actions workflow,
 and initial security/architecture documentation.
 
-**Acceptance caveat:** local tests passed. The first Actions run passed with a
-mutable checkout major tag. Runs with an immutable checkout commit completed
-as `action_required` before jobs started; resolve repository action policy
+**Acceptance caveat:** a manual Actions run passed on the current `main`
+commit with the immutable checkout pin. The latest push-triggered run for
+that commit failed before jobs started, and earlier push runs returned
+`action_required`. The cause is unknown; verify push and pull-request triggers
 without weakening the pin.
 
 ## Phase 2 — Complete evidence-based resource research

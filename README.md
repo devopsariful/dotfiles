@@ -24,7 +24,7 @@ The initial foundation includes:
   safe dotfiles changes.
 - An opt-in, dry-run-capable installer for isolated example configuration
   files under `~/.config/devopsariful/`.
-- Focused offline automated tests and validation guidance.
+- Focused offline automated tests and a read-only GitHub Actions workflow.
 - Architecture, installation, security, and resource-selection guidance.
 
 The installer does not activate shell or Git configuration, install packages,
@@ -43,24 +43,31 @@ tests/         Offline, disposable tests
 
 ## Quick start
 
-1. Use GitHub in a browser to review this repository. Actions validation is
-   pending and must be added before changes can be accepted by CI.
+1. Use GitHub in a browser to review this repository. On the current `main`
+   commit, a manually started Actions validation run passed; the latest
+   push-triggered run failed before a job began. Push and pull-request
+   acceptance are therefore not yet confirmed. See
+   [validation evidence](docs/VALIDATION.md).
 2. Clone it with a graphical Git client if desired.
 3. Inspect `scripts/install.sh --dry-run`.
 4. Run the installer only when its proposed files and destinations are
    appropriate for your account.
 5. See [the GUI quick start](docs/GUI_QUICK_START.md) for ordinary workflows.
 
-The scripts support Linux and other POSIX-like environments where Bash and
-Python 3 are available. Linux Mint-specific behavior has not been tested on a
-physical Mint installation; see [validation scope](docs/VALIDATION.md).
+The GitHub repository is currently private. Treat every committed file as
+public-safe anyway. The scripts support Linux and other POSIX-like
+environments where Bash and Python 3 are available. Linux Mint-specific
+behavior has not been tested on a physical Mint installation; see
+[validation scope](docs/VALIDATION.md).
 
 ## Documentation
 
 Start with the [executive summary](docs/EXECUTIVE_SUMMARY.md), then review the
 [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) and
-[open acceptance checklist](docs/CHECKLIST.md). Resource status and unknowns
-are in the [inventory](docs/RESOURCE_INVENTORY.md) and
+[open acceptance checklist](docs/CHECKLIST.md). See the
+[GitHub account and organization setup guide](docs/GITHUB_ACCOUNT_AND_ORGANIZATION_SETUP.md)
+for recommended settings that have not been applied. Resource status and
+unknowns are in the [inventory](docs/RESOURCE_INVENTORY.md) and
 [research register](docs/RESOURCE_RESEARCH.md).
 
 ## Local overrides and private data
@@ -76,8 +83,9 @@ management system.
 Changes should remain user-level, optional, and reversible. Do not claim a
 resource is always free, maintained, compatible, or secure without current
 primary-source evidence. Research gaps are explicitly marked in the docs.
-GitHub Actions validation remains pending; use the offline tests until a
-workflow can be added and run successfully.
+GitHub Actions is configured, but its push-triggered startup is not currently
+reliable; use the offline tests as additional evidence, not as a substitute
+for the required Actions result.
 
 ## License
 

@@ -6,7 +6,7 @@ audit directive.
 
 | ID | Severity | Finding | Evidence / impact | Status |
 |---|---|---|---|---|
-| AUD-001 | HIGH | Current immutable checkout pin has not been validated by Actions | Latest run concluded `action_required` with no jobs; the reason is not confirmed | Open; inspect repository Actions policy/approval |
+| AUD-001 | HIGH | Push-triggered Actions acceptance is not reliable | A manual run passed on the current `main` commit; the latest push-triggered run ended `startup_failure` with no jobs. Earlier pushes returned `action_required`. The reason is unknown, and this session cannot read the repository Actions policy (HTTP 403). | Open; a repository owner should inspect the Actions page and confirm push/PR triggers |
 | AUD-002 | MEDIUM | Resource pricing/license/version research is incomplete | Candidate register explicitly marks evidence unknown; recommendations cannot yet be trusted | Open |
 | AUD-003 | MEDIUM | Linux Mint compatibility not demonstrated | CI ran on Ubuntu runner; no physical Mint test | Open |
 | AUD-004 | MEDIUM | GUI operations stack is not selected or tested | Guides describe browser concepts, not validated application workflows | Open |

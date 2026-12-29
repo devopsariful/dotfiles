@@ -17,12 +17,14 @@ Use the exact backup directory printed by the installer. Restore only accepts
 directories under `~/.local/state/devopsariful-dotfiles/backups/` and the
 known shell/Git targets. Do not edit the manifest to point outside that scope.
 
-## GitHub Actions says `action_required`
+## GitHub Actions does not start
 
-The workflow run may require repository policy approval for the action
-reference. No job ran in the current `action_required` run. Keep the immutable
-reference and ask a repository administrator to review/approve the action
-under the repository's Actions policy; do not silently switch to a mutable tag.
+The current `main` commit has one successful manual run and a push-triggered
+`startup_failure` with no jobs; earlier push runs returned `action_required`.
+The cause is unknown. A repository owner should inspect the run details and
+Actions settings in the browser. Keep the immutable action pin; do not switch
+to a mutable tag to work around an unexplained failure. See
+[observed validation](VALIDATION.md).
 
 ## Tests fail
 
