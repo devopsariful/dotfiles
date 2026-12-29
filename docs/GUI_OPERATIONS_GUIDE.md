@@ -10,11 +10,12 @@
 4. Open a pull request when working on a branch. Read the **Checks** status
    and inspect failures before merging.
 
-Use a branch and pull request for changes. The workflow exists, but its
-push-triggered startup is currently unreliable and branch protections have
-not been confirmed. Do not assume a pull request is protected until its
-**Checks** tab shows the expected successful validation and the repository's
-branch policy is reviewed.
+Use a temporary proposal branch and pull request for changes. The
+`User-level safety and tests` check runs for pull requests to `main` and
+updates pushed to `main`. A person must review and merge; checks do not merge
+automatically. GitHub is configured to delete proposal branches after merge.
+Whether GitHub is set to require this check before merge has not been verified.
+See the [README instructions](../README.md#ask-github-to-protect-main).
 
 ## Run the optional configuration helper
 

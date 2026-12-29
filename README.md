@@ -1,92 +1,158 @@
-# devopsariful/dotfiles
+# Devopsariful Dotfiles
 
-Portable, user-level configuration and operating guidance for a free-first,
-vendor-agnostic personal operations environment. This repository is not a
-Linux installer: it does not configure the host, install applications, or
-change system-wide settings.
+This is the home for **portable, optional settings and simple guides** for
+your personal computer and GitHub work. You can read and use the guides
+without writing code. Nothing here is a computer-wide installer.
 
-## Principles
+## Start here
 
-- Keep essential workflows usable without paid quotas or hosted AI services.
-- Prefer GUI and browser workflows; command-line scripts are optional helpers.
-- Keep host-specific settings, personal data, credentials, and tokens outside
-  this repository.
-- Make changes reviewable, backed up, reversible, and limited to `$HOME`.
-- Treat GitHub Actions as the acceptance gate for repository changes.
-- Give AI tools only the repository scope and permissions required for a task.
+1. Browse the files on GitHub. Start with this page and the
+   [plain-language guide to using GitHub](docs/GUI_QUICK_START.md).
+2. Read [what the setup can and cannot do](docs/INSTALLATION.md) before
+   installing an example setting.
+3. Use the browser steps below to suggest a change. The automatic check must
+   pass before you merge it.
 
-## Current implementation
+You do **not** need to install an app, connect an AI service, or use the
+terminal just to read this repository.
 
-The initial foundation includes:
+## What is in this repository
 
-- Copilot repository instructions and four narrowly scoped agent profiles.
-- Reusable skills for repository review, GUI-first Linux Mint operations, and
-  safe dotfiles changes.
-- An opt-in, dry-run-capable installer for isolated example configuration
-  files under `~/.config/devopsariful/`.
-- Focused offline automated tests and a read-only GitHub Actions workflow.
-- Architecture, installation, security, and resource-selection guidance.
+| Place | What it contains |
+|---|---|
+| `.github/` | Instructions and small helper guides for Copilot and GitHub Actions |
+| `.vscode/` | Optional Context7 documentation lookup for Visual Studio Code |
+| `configs/` | Two example settings that are not turned on automatically |
+| `docs/` | Setup, safety, backup, research, and troubleshooting guides |
+| `scripts/` | Optional helpers that copy or restore only this project's example files |
+| `tests/` | Automatic checks that use temporary test folders |
 
-The installer does not activate shell or Git configuration, install packages,
-request elevated privileges, or access personal files. Review its output
-before running it. See [Installation](docs/INSTALLATION.md).
+## What the settings do
 
-## Repository map
+The optional helper copies example files to a dedicated folder in your
+personal home folder. It does not install programs, ask for administrator
+access, change system-wide settings, or turn the examples on for you.
 
-```text
-.github/       Copilot instructions, agent profiles, and skills
-configs/       Portable examples only
-docs/          Architecture, safety, and operating guides
-scripts/       Optional user-level helpers
-tests/         Offline, disposable tests
-```
+The examples are deliberately small:
 
-## Quick start
+- The Bash example shows two optional shortcut definitions in a separate
+  file. It is **not** automatically loaded when you open a terminal.
+- The Git example shows a preference for new Git projects. It is **not**
+  automatically applied to new or existing projects.
 
-1. Use GitHub in a browser to review this repository. The merged setup-guide
-   change passed both pull-request and push-triggered Actions checks. Every
-   new change still needs its own successful checks before merging. See
-   [validation evidence](docs/VALIDATION.md).
-2. Clone it with a graphical Git client if desired.
-3. Inspect the proposed changes with `bash scripts/install.sh --dry-run`.
-4. Run the installer only when its proposed files and destinations are
-   appropriate for your account.
-5. See [the GUI quick start](docs/GUI_QUICK_START.md) for ordinary workflows.
+For the optional install and restore steps, including a preview and undo
+backup, see the [installation guide](docs/INSTALLATION.md) and
+[backup guide](docs/BACKUP_AND_RECOVERY.md). Do not use the restore helper
+with personal folders or backups from another tool.
 
-The GitHub repository is currently private. Treat every committed file as
-public-safe anyway. The scripts support Linux and other POSIX-like
-environments where Bash and Python 3 are available. Linux Mint-specific
-behavior has not been tested on a physical Mint installation; see
-[validation scope](docs/VALIDATION.md).
+## Make a change using GitHub in your browser
 
-## Documentation
+The lasting version belongs on the `main` branch (the approved copy of the
+repository). To check a change before it reaches `main`, GitHub uses a
+temporary proposal branch and a pull request (a page that shows the proposed
+changes). Merged proposal branches are set to be deleted automatically.
 
-Start with the [executive summary](docs/EXECUTIVE_SUMMARY.md), then review the
-[implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) and
-[open acceptance checklist](docs/CHECKLIST.md). See the
-[GitHub account and organization setup guide](docs/GITHUB_ACCOUNT_AND_ORGANIZATION_SETUP.md)
-for recommended settings that have not been applied. Resource status and
-unknowns are in the [inventory](docs/RESOURCE_INVENTORY.md) and
-[research register](docs/RESOURCE_RESEARCH.md).
+1. Open this repository on GitHub and sign in.
+2. Open the file you want to change. Select the **pencil** or **Edit** button.
+3. Choose **Create a new branch for this commit and start a pull request**.
+   This keeps the proposal separate while GitHub checks it.
+4. Open the pull request and wait for **User-level safety and tests** to say
+   **Success**. If it says **Failure**, leave the pull request unmerged.
+5. Review the **Files changed** tab. If the change and check are correct,
+   select **Merge pull request**, then confirm the merge.
+6. GitHub keeps the merged result on `main` and automatically removes the
+   temporary proposal branch.
 
-## Local overrides and private data
+There is **no automatic merging or automatic pull-request closing/deletion**.
+The checks report results; a person decides whether to merge. The repository's
+branch-protection settings could not be verified by this session, so an owner
+should follow the next section if GitHub does not block a merge with failed
+checks.
 
-Keep private overrides in the ignored `local/` directory, and keep secrets in
-an appropriate local credential manager. Never put tokens, private keys,
-machine-specific network or display settings, browser profiles, or backups in
-this repository. A `.gitignore` rule is defense in depth, not a secret
-management system.
+## Ask GitHub to protect `main`
 
-## Contributing and acceptance
+The repository is set up to run checks, but the settings that make GitHub
+*require* the checks before merging are managed separately from these files.
+If you are the repository owner:
 
-Changes should remain user-level, optional, and reversible. Do not claim a
-resource is always free, maintained, compatible, or secure without current
-primary-source evidence. Research gaps are explicitly marked in the docs.
-GitHub Actions is configured and the latest recorded push and pull-request
-checks passed. Use the offline tests as additional evidence, not as a
-substitute for a successful Actions result on each proposed change.
+1. Open the repository on GitHub and select **Settings**.
+2. In the left menu, open **Rules** and then **Rulesets**. If that option is
+   missing, your plan or access may not include it; do not change repository
+   visibility just to make the menu appear.
+3. Select **New ruleset** and create a **Branch ruleset** for the branch
+   named `main`. Set it to **Active**.
+4. Require changes to arrive through a pull request. Require the check named
+   **User-level safety and tests** to pass. Block force-pushes and deletion
+   of `main`.
+5. Save the ruleset. Open a small test pull request and confirm that GitHub
+   shows the check as required before merging.
 
-## License
+Do not require another person's review unless an available reviewer can
+actually provide it. See GitHub's official
+[ruleset guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
 
-No repository license has been declared. Until the owner chooses one, do not
-assume that others have permission to reuse or redistribute these files.
+## Automatic checking and updates
+
+- **Validation:** GitHub Actions checks pull requests aimed at `main` and
+  updates pushed to `main`. It checks shell-file syntax and runs the
+  temporary-folder tests. Its permission is read-only.
+- **Action updates:** Dependabot is configured to look weekly for updates to
+  GitHub Actions used by this repository. It can open a proposal; review its
+  changes and passing checks yourself. It does not auto-merge changes, update
+  programs on your computer, or guarantee that every external tool is current.
+- **Cleaning up:** GitHub is currently set to remove a proposal branch after
+  its pull request is merged. This does not delete the pull request record or
+  its changes from `main`.
+
+## Optional Context7 documentation lookup
+
+Context7 can give a compatible coding assistant current documentation for a
+named software library. MCP (Model Context Protocol) is the connection method
+used here; it does not grant access to your computer files. This repository
+includes an optional Visual Studio Code connection in `.vscode/mcp.json`; it
+is not started automatically, and it does not install software.
+
+To try it, open this repository in Visual Studio Code, open
+`.vscode/mcp.json`, and choose **Start** above the `context7` server. In
+Copilot Chat, choose **Agent** and ask for the documentation for a specific
+library and version—for example, “Check the official instructions for the
+version of this library used in this project.” If Context7 asks you to sign
+in or provide a key, do that only through its official site and keep the key
+private.
+
+**Privacy:** Context7 is an outside hosted service. Only send ordinary
+software/library questions; never send passwords, personal information,
+private files, or confidential project details. Context7 helps retrieve
+documentation; it does **not** upgrade software or guarantee that every
+answer is correct. If it is unavailable, skip it—the repository's essential
+use does not depend on it. See the [MCP guide](docs/MCP_ECOSYSTEM.md).
+
+## What is not set up yet
+
+- The example settings have not been tested on a physical Linux Mint
+  computer. Compatibility is not yet confirmed.
+- This repository does not install graphical apps or provide a full computer
+  backup.
+- No complete review of every resource's price, license, privacy, and
+  maintenance has been finished.
+- Context7 is optional; no other MCP server is configured.
+- The repository has no reuse license yet. Do not assume that others have
+  permission to redistribute its files.
+- GitHub account and organization settings are not changed by this repository.
+  See the [account and organization guide](docs/GITHUB_ACCOUNT_AND_ORGANIZATION_SETUP.md).
+
+## Safety rules
+
+Never put passwords, access keys, private files, recovery codes, computer
+details, or confidential work information in this repository. It is private
+at present, but every committed file should still be safe to share publicly.
+The ignore list helps prevent mistakes; it is not a security scanner.
+
+## More help
+
+- [Quick start for browser and visual workflows](docs/GUI_QUICK_START.md)
+- [Install and restore optional examples](docs/INSTALLATION.md)
+- [Back up and undo changes](docs/BACKUP_AND_RECOVERY.md)
+- [Security and privacy guide](docs/SECURITY.md)
+- [Current project status](docs/EXECUTIVE_SUMMARY.md)
+- [Open work checklist](docs/CHECKLIST.md)

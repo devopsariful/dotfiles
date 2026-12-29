@@ -12,8 +12,10 @@ or permission controls; the client and GitHub policy determine available tools.
 
 The requested roles map to these bounded profiles rather than 15 overlapping
 agents: architecture/research; repository and CI operations; security/MCP;
-Linux Mint, installation, backup and documentation. Dedicated issue, release,
-dependency, license, and browser-automation workflows remain unimplemented.
+Linux Mint, installation, backup and documentation. Dependabot is configured
+to propose weekly updates to GitHub Actions used by this repository. Dedicated
+issue, release, license, and browser-automation workflows remain
+unimplemented.
 
 ## Safe usage
 
@@ -26,6 +28,7 @@ enforce technical access boundaries on their own.
 ## Skills not yet provided
 
 Issue management, PR review, Actions troubleshooting, resource research,
-package selection, MCP auditing, security scans, dependency updates,
-documentation, backup/restore, and release management need separately scoped
-skills before those tasks are delegated.
+package selection, MCP auditing, security scans, documentation, backup/restore,
+and release management need separately scoped skills before those tasks are
+delegated. Dependabot proposes action updates but does not replace a human
+review.
