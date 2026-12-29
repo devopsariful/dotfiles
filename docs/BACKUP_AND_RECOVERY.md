@@ -10,12 +10,20 @@ so restore can remove files created by that transaction.
 ## Restore an installer transaction
 
 1. Review the backup directory named by the installer.
-2. Run `bash scripts/restore.sh "$HOME/.local/state/devopsariful-dotfiles/backups/BACKUP_NAME"`.
-3. Confirm the target files have the expected previous content.
+2. Preview the changes with
+   `bash scripts/restore.sh --dry-run "$HOME/.local/state/devopsariful-dotfiles/backups/BACKUP_NAME"`.
+3. If the preview is correct, run
+   `bash scripts/restore.sh "$HOME/.local/state/devopsariful-dotfiles/backups/BACKUP_NAME"`.
+4. The helper first saves the current managed files to a new local backup.
+   Confirm the target files have the expected previous content.
 
 Restore accepts only backups within the dedicated state directory and the
-installer's known file targets. It does not restore files outside that
-namespace.
+installer's known file targets. It refuses symlinked configuration
+directories and targets to avoid writing outside the managed home-directory
+area. The reported `Pre-restore backup for undo` folder contains the files as
+they were immediately before the restore. If you need to undo the restore,
+preview and restore that folder using the same commands above. It does not
+restore files outside the managed namespace.
 
 ## What is not backed up
 

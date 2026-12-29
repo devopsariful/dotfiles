@@ -19,12 +19,11 @@ known shell/Git targets. Do not edit the manifest to point outside that scope.
 
 ## GitHub Actions does not start
 
-The current `main` commit has one successful manual run and a push-triggered
-`startup_failure` with no jobs; earlier push runs returned `action_required`.
-The cause is unknown. A repository owner should inspect the run details and
-Actions settings in the browser. Keep the immutable action pin; do not switch
-to a mutable tag to work around an unexplained failure. See
-[observed validation](VALIDATION.md).
+Earlier runs had `action_required` or `startup_failure`, but later
+pull-request and push runs passed. If a future run does not start, open the
+repository's **Actions** tab, select the failed run, and read its first error.
+Keep the immutable action pin; do not switch to a mutable tag to work around
+an unexplained failure. See [observed validation](VALIDATION.md).
 
 ## Tests fail
 

@@ -43,13 +43,12 @@ tests/         Offline, disposable tests
 
 ## Quick start
 
-1. Use GitHub in a browser to review this repository. On the current `main`
-   commit, a manually started Actions validation run passed; the latest
-   push-triggered run failed before a job began. Push and pull-request
-   acceptance are therefore not yet confirmed. See
+1. Use GitHub in a browser to review this repository. The merged setup-guide
+   change passed both pull-request and push-triggered Actions checks. Every
+   new change still needs its own successful checks before merging. See
    [validation evidence](docs/VALIDATION.md).
 2. Clone it with a graphical Git client if desired.
-3. Inspect `scripts/install.sh --dry-run`.
+3. Inspect the proposed changes with `bash scripts/install.sh --dry-run`.
 4. Run the installer only when its proposed files and destinations are
    appropriate for your account.
 5. See [the GUI quick start](docs/GUI_QUICK_START.md) for ordinary workflows.
@@ -83,9 +82,9 @@ management system.
 Changes should remain user-level, optional, and reversible. Do not claim a
 resource is always free, maintained, compatible, or secure without current
 primary-source evidence. Research gaps are explicitly marked in the docs.
-GitHub Actions is configured, but its push-triggered startup is not currently
-reliable; use the offline tests as additional evidence, not as a substitute
-for the required Actions result.
+GitHub Actions is configured and the latest recorded push and pull-request
+checks passed. Use the offline tests as additional evidence, not as a
+substitute for a successful Actions result on each proposed change.
 
 ## License
 

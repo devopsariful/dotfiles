@@ -12,7 +12,7 @@ remain optional and inspectable.
 
 | Layer | Purpose | Persistence and boundary |
 |---|---|---|
-| Public dotfiles repository | Portable templates, documentation, validation | Version-controlled; no personal state |
+| Dotfiles repository | Portable templates, documentation, validation | Version-controlled; no personal state; may be private or public |
 | User environment | Optional files the user chooses to copy | `$HOME`; no root or global changes |
 | Local/private operational data | Backups, tokens, machine settings, private notes | Outside this repository; use local secure storage |
 | Disposable sandbox | Untrusted tools and experiments | Separate disposable VM/container; no host credentials or home mounts |
@@ -29,9 +29,9 @@ official sources before promoting a resource to the recommended stack.
 
 ## Change lifecycle
 
-Changes should be proposed through GitHub and reviewed. The intended acceptance authority is a passing GitHub Actions workflow. A
-read-only workflow exists, and its latest manual run passed on the current
-`main` commit. The latest push-triggered run failed before any job began, so
-push and pull-request acceptance remain unconfirmed. Offline tests are
-available locally; they are not a substitute for Actions, Linux Mint
-compatibility testing, or manual security review. Do not report unexecuted checks as passing.
+Changes should be proposed through GitHub and reviewed. The intended
+acceptance authority is a passing GitHub Actions workflow. The latest
+recorded push and pull-request checks passed on 2026-12-29; each new change
+must pass its own workflow before merge. Offline tests are available locally;
+they are not a substitute for Actions, Linux Mint compatibility testing, or
+manual security review. Do not report unexecuted checks as passing.
