@@ -24,7 +24,10 @@ terminal just to read this repository.
 | `.vscode/` | Optional Context7 documentation lookup for Visual Studio Code |
 | `configs/` | Two example settings that are not turned on automatically |
 | `docs/` | Setup, safety, backup, research, and troubleshooting guides |
-| `scripts/` | Optional helpers that copy or restore only this project's example files |
+| `scripts/` | Bootstrap, install, backup, restore, and offline validation helpers |
+| `prompts/` | Fifteen task-specific prompts for the documented agent roles |
+| `mcp/`, `browser/`, `sandbox/`, `security/` | Optional integration boundaries and admission rules |
+| `packages/`, `templates/` | Non-installing package candidates and private local templates |
 | `tests/` | Automatic checks that use temporary test folders |
 
 ## What the settings do

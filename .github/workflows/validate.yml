@@ -27,5 +27,45 @@ jobs:
         run: |
           bash -n scripts/install.sh
           bash -n scripts/restore.sh
+          bash -n scripts/bootstrap.sh
+          bash -n scripts/validate.sh
+          bash -n scripts/backup.sh
+      - name: Install shell lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.12.0
+      - name: Lint shell scripts
+        run: |
+          shellcheck scripts/*.sh
+          "$(go env GOPATH)/bin/shfmt" -d -s scripts/*.sh
       - name: Run offline tests
         run: python3 -m unittest discover -s tests -v
+      - name: Validate JSON, TOML, and YAML
+        run: |
+          find . -type f -name '*.json' -not -path './.git/*' -print0 |
+            while IFS= read -r -d '' file; do python3 -m json.tool "$file" >/dev/null; done
+          python3 - <<'PY'
+          import pathlib
+          import tomllib
+
+          for path in pathlib.Path(".").rglob("*.toml"):
+              if ".git" not in path.parts:
+                  with path.open("rb") as handle:
+                      tomllib.load(handle)
+          PY
+          ruby -e 'require "yaml"; Dir.glob("{.github,**}/**/*.{yml,yaml}", File::FNM_DOTMATCH).uniq.each { |p| YAML.load_file(p) }'
+      - name: Check Markdown, links, and license policy
+        run: |
+          python3 -m unittest discover -s tests -p 'test_repository.py' -v
+          python3 - <<'PY'
+          from pathlib import Path
+
+          license_file = Path("LICENSE")
+          if license_file.exists():
+              if not license_file.read_text().strip():
+                  raise SystemExit("LICENSE exists but is empty")
+              print("License file policy check passed")
+          else:
+              print("Repository license remains owner decision; no license claim is made")
+          PY

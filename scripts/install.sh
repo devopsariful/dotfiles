@@ -3,7 +3,9 @@ set -euo pipefail
 
 usage() {
   cat <<'USAGE'
-Usage: install.sh [--dry-run] [--component shell|git|all]
+Usage: install.sh [--dry-run] [--interactive] [--unattended]
+                  [--component shell|git|local|all] [--log FILE]
+                  [--version]
 
 Copies reviewed examples into ~/.config/devopsariful/. It does not activate
 them, install applications, or modify system-wide settings.
@@ -12,9 +14,19 @@ USAGE
 
 dry_run=false
 component=all
+interactive=false
+log_file=""
 while (($#)); do
   case "$1" in
     --dry-run) dry_run=true ;;
+    --interactive) interactive=true ;;
+    --unattended) interactive=false ;;
+    --log)
+      (($# >= 2)) || { echo "Missing value for --log" >&2; exit 2; }
+      log_file=$2
+      shift
+      ;;
+    --version) cat "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)/VERSION"; exit 0 ;;
     --component)
       (($# >= 2)) || { echo "Missing value for --component" >&2; exit 2; }
       component=$2
@@ -28,12 +40,30 @@ done
 
 case "$component" in
   all) components=(shell git) ;;
-  shell|git) components=("$component") ;;
+  shell|git|local) components=("$component") ;;
   *) echo "Unknown component: $component" >&2; usage >&2; exit 2 ;;
 esac
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 home_root=$(cd -- "${HOME:?HOME must be set}" && pwd -P)
+for dependency in bash cmp cp date mkdir mv mv rm; do
+  command -v "$dependency" >/dev/null 2>&1 || {
+    echo "Missing required dependency: $dependency" >&2
+    exit 1
+  }
+done
+version=$(cat -- "$repo_root/VERSION")
+echo "Dotfiles $version"
+if [[ -n "$log_file" ]]; then
+  if [[ -L "$log_file" ]]; then
+    echo "Refusing to write log through a symlink: $log_file" >&2
+    exit 1
+  fi
+  mkdir -p -- "$(dirname -- "$log_file")"
+  : >> "$log_file"
+  log_file=$(cd -- "$(dirname -- "$log_file")" && pwd -P)/$(basename -- "$log_file")
+  printf 'Dotfiles %s install started at %s\n' "$version" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$log_file"
+fi
 config_root="$home_root/.config/devopsariful"
 state_root="$home_root/.local/state/devopsariful-dotfiles/backups"
 for directory in \
@@ -52,6 +82,10 @@ for name in "${components[@]}"; do
   case "$name" in
     shell) targets+=("$config_root/shell/bashrc"); sources+=("$repo_root/configs/shell/bashrc") ;;
     git) targets+=("$config_root/git/config"); sources+=("$repo_root/configs/git/config") ;;
+    local)
+      targets+=("$config_root/local/bashrc.local.example" "$config_root/local/gitconfig.local.example")
+      sources+=("$repo_root/templates/bashrc.local.example" "$repo_root/templates/gitconfig.local.example")
+      ;;
   esac
 done
 
@@ -83,13 +117,22 @@ done
 [[ "$dry_run" == true ]] && exit 0
 if [[ "$changes_needed" == false ]]; then
   echo "No changes needed."
+  [[ -z "$log_file" ]] || printf 'No changes needed.\n' >> "$log_file"
   exit 0
+fi
+if [[ "$interactive" == true ]]; then
+  read -r -p "Apply the reviewed configuration changes? [y/N] " reply
+  case "$reply" in
+    y|Y|yes|YES) ;;
+    *) echo "Cancelled; no changes applied."; exit 0 ;;
+  esac
 fi
 
 backup_dir="$state_root/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir -p -- "$backup_dir/files" "$config_root"
 manifest="$backup_dir/manifest.tsv"
 : > "$manifest"
+[[ -z "$log_file" ]] || printf 'Backup: %s\n' "$backup_dir" >> "$log_file"
 
 for i in "${!targets[@]}"; do
   target=${targets[$i]}
@@ -111,7 +154,9 @@ for i in "${!targets[@]}"; do
   chmod 0644 "$temporary"
   mv -f -- "$temporary" "$target"
   echo "Installed: $target"
+  [[ -z "$log_file" ]] || printf 'Installed: %s\n' "$target" >> "$log_file"
 done
 
 echo "Backup and rollback manifest: $backup_dir"
 echo "Restore with: $repo_root/scripts/restore.sh '$backup_dir'"
+[[ -z "$log_file" ]] || printf 'Restore with: %s/scripts/restore.sh %q\n' "$repo_root" "$backup_dir" >> "$log_file"

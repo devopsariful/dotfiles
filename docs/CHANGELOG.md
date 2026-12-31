@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added modular bootstrap, backup, validation, component, log, version,
+  interactive, and unattended entry points for the existing user-level helper.
+- Added local override templates, package manifest, MCP, browser, sandbox,
+  approval, prompt, and documentation-security guidance.
+- Added eleven additional agent profiles and four additional focused skills
+  for the complete role and task catalog.
 - Added focused Copilot skills for Actions troubleshooting, backup/restore,
   documentation, issue and pull-request handling, MCP review, package
   selection, release preparation, resource research, and security scans.

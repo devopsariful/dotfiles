@@ -4,12 +4,14 @@
 
 Four repository-scoped Copilot agent profiles are provided: operations
 architect, resource researcher, least-privilege reviewer, and Linux Mint
-operations guide. Thirteen focused skills cover repository review, safe
-dotfiles changes, Mint operations, Actions troubleshooting, backup/restore,
-documentation, issue and pull-request handling, MCP auditing, package
-selection, release preparation, resource research, and security-check
-procedures. These are instructions, not sandboxing or permission controls;
-the client and GitHub policy determine available tools.
+operations guide. The role set is completed by focused repository,
+DevOps, dotfiles, MCP, documentation, dependency, release, CI, browser,
+backup, and license profiles. Seventeen reusable skills cover repository and
+issue work, dotfiles install/validation, Mint operations, Actions
+troubleshooting, browser and MCP operations, package and resource research,
+documentation, backup/recovery, releases, and security/licensing. These are
+instructions, not sandboxing or permission controls; the client and GitHub
+policy determine available tools.
 
 ## Role coverage
 

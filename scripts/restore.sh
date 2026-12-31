@@ -40,7 +40,7 @@ statuses=()
 relatives=()
 while IFS=$'\t' read -r status relative; do
   case "$relative" in
-    .config/devopsariful/shell/bashrc|.config/devopsariful/git/config) ;;
+    .config/devopsariful/shell/bashrc|.config/devopsariful/git/config|.config/devopsariful/local/bashrc.local.example|.config/devopsariful/local/gitconfig.local.example) ;;
     *)
     echo "Refusing unsafe manifest path: $relative" >&2
     exit 1

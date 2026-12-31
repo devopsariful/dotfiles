@@ -1,0 +1,5 @@
+# Copy only needed values to a private local environment file.
+# Never commit credentials or private environment values.
+
+# DEVOPSARIFUL_CONFIG_ROOT=$HOME/.config/devopsariful
+# DEVOPSARIFUL_STATE_ROOT=$HOME/.local/state/devopsariful-dotfiles
