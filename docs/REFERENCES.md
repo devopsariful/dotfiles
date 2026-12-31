@@ -1,8 +1,9 @@
-# Primary-source research starting points
+# Primary-source references
 
-These URLs are research leads from the supplied prompt, not endorsements or
-verified current pricing/version claims. Verify the current pages and record
-the date before making recommendations.
+These are official project or product sources. Claims marked with a research
+date in the inventory were checked against the relevant pages or repository
+metadata on that date. Other URLs remain research leads, not endorsements or
+verified pricing, version, or compatibility claims.
 
 | Subject | Official starting point |
 |---|---|
@@ -17,6 +18,7 @@ the date before making recommendations.
 | VSCodium | https://github.com/VSCodium/vscodium |
 | GitHub Codespaces | https://github.com/features/codespaces |
 | Git repository | https://github.com/git/git |
+| Git license text | https://github.com/git/git/blob/master/COPYING |
 | DBeaver Community | https://dbeaver.io/ |
 | Bruno | https://github.com/usebruno/bruno |
 | Podman | https://podman.io/ |

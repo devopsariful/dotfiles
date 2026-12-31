@@ -9,12 +9,16 @@ open source.
 
 ## Candidate resources
 
-No candidate in the starter inventory has completed the required current
-license and pricing audit. Source availability does not establish a hosted
-service's free availability, and a community edition may have feature or
-commercial-use limits. For each selection, record the project's license file,
-official plan/pricing page, terms, account/API requirements, quota, renewal,
-and self-hosted alternative.
+The inventory was refreshed on 2026-12-31 for GitHub-hosted license metadata,
+latest-release metadata, GitHub Copilot plan information, and GitHub Actions
+billing behavior. This is partial verification, not a completed candidate
+audit. Git's official `COPYING` file states GPL version 2 only; GitHub's
+license metadata endpoint does not identify it. Several candidates still have
+unknown hosted pricing, commercial-use terms, permissions, or platform
+support. Source availability does not establish that a hosted service is
+free, and a community edition may have feature or commercial-use limits.
+Before selecting a tool, record its license file, official plan/pricing page,
+terms, account/API requirements, quota, renewal, and self-hosted alternative.
 
 ## Current decisions
 
@@ -27,5 +31,6 @@ and self-hosted alternative.
 
 ## Audit status
 
-This is a gap register, not a completed license review. See
+This remains a gap register, not a completed license review. No application
+has been promoted to the approved core stack. See
 [research methodology](RESEARCH_METHODOLOGY.md) for evidence requirements.

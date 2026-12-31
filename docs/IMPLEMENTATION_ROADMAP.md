@@ -7,9 +7,11 @@ installer and restore helper, temporary-home tests, minimal Actions workflow,
 and initial security/architecture documentation.
 
 **Acceptance evidence:** a pull-request run and the push run on its merged
-commit passed with the immutable checkout pin on 2026-12-29. Earlier push
-failures remain unexplained; continue requiring passing checks and do not
-weaken the immutable pin to work around an unknown failure.
+commit passed with the immutable checkout pin on 2026-12-29. Repository tests
+now also guard immutable Action references, read-only permissions, and the
+documented skill catalog. Earlier push failures remain unexplained; continue
+requiring passing checks and do not weaken the immutable pin to work around
+an unknown failure.
 
 ## Phase 2 — Complete evidence-based resource research
 
@@ -17,6 +19,10 @@ Research all categories in the master directive from official sources.
 Populate verified pricing, license, release/date, platform, GUI, resource,
 maintenance, security, lock-in, and alternative fields. Keep unknowns explicit
 and score only evidenced properties.
+
+**Progress:** release/license metadata and GitHub Copilot and Actions plan
+details were refreshed from primary sources on 2026-12-31. The candidate audit
+remains incomplete; no candidate has been promoted to the core stack.
 
 ## Phase 3 — GUI-first operational design
 
