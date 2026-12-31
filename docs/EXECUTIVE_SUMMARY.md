@@ -9,9 +9,9 @@ installer or a promise that every resource is free, secure, or compatible.
 
 ## Current implementation
 
-The initial repository foundation provides user-level example configurations,
-a dry-run installer with backup and restore, repository instructions and four
-Copilot agent profiles, three focused skills, offline tests, and a read-only
+The repository provides user-level example configurations, a dry-run
+installer with backup and restore, repository instructions, fifteen Copilot
+agent profiles, seventeen focused skills, offline tests, and a read-only
 GitHub Actions workflow. No application is installed or activated by default.
 
 ## Decisions

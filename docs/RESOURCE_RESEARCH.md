@@ -1,17 +1,19 @@
-# Initial resource research register
+# Resource research register
 
-Research date for this register: 2026-12-27. This is a cautious starting
-register, not a full ecosystem census. Release metadata below was read from
-the official GitHub repository API on this date. Hosted pricing was checked
-against the linked official GitHub pages. Other pricing, permissions, platform
-support, and security fields remain unknown unless stated.
+Research refreshed: 2026-12-31. This is a cautious starting register, not a
+full ecosystem census. Repository license metadata and latest published
+release tags/dates below were read from the official GitHub repository API on
+2026-12-31. GitHub Copilot plan information and GitHub Actions billing
+behavior were checked against their official pages on this date. Pricing,
+permissions, platform support, and security fields remain unknown unless
+stated.
 
-| Candidate | Category | Pricing class | License / latest stable release (2026-12-27) | GUI/platform | Decision |
+| Candidate | Category | Pricing class | License / latest stable release (2026-12-31) | GUI/platform | Decision |
 |---|---|---|---|---|---|
-| Git | Version control | Local software; no hosting quota for local use | GitHub API reports `NOASSERTION`; latest release endpoint returned no release | GUI clients separate; Mint not tested | Research exact license/version; optional |
+| Git | Version control | Local software; no hosting quota for local use | Official `COPYING` file is GPL version 2 only; latest release endpoint returned no release | GUI clients separate; Mint not tested | Verify current stable version; optional |
 | GitHub Copilot Free | AI coding assistant | FREE TIER / LIMITED: official page lists 2,000 completions monthly and limited chat/agent usage | Hosted product; no repository license applies | Browser/IDE integrations; account required | Optional only; never an essential dependency |
-| GitHub Actions | CI service | FREE WITH LIMITATIONS: standard hosted runners in public repositories and self-hosted runners are free; private repository usage draws from plan compute allowances and can incur charges | Hosted product; no repository license applies | Browser results; account and cloud service required | Requested acceptance gate; monitor quota and policy |
-| GitHub Codespaces | Browser IDE | FREE TIER: individual account page lists 120 core-hours and 15 GB storage monthly, then pay-as-you-go | Hosted product; no repository license applies | Browser and IDE clients; account/cloud required | Convenience only; not core |
+| GitHub Actions | CI service | FREE WITH LIMITATIONS: standard hosted runners in public repositories and self-hosted runners are free; private standard-runner usage draws from included plan compute and can be billed after it is used | Hosted product; no repository license applies | Browser results; account and cloud service required | Requested acceptance gate; monitor quota and policy |
+| GitHub Codespaces | Browser IDE | FREE TIER; current quota not re-verified | Hosted product; no repository license applies | Browser and IDE clients; account/cloud required | Convenience only; not core |
 | Podman | Container tooling | Candidate local/self-hosted software; hosted-service pricing not applicable to local use | Apache-2.0; `v6.2.1`, 2026-11-24 | GUI is separate; Mint not tested | Experimental pending sandbox and usability review |
 | Distrobox | Development environments | Candidate local software | GitHub API: GPL-3.0; `2.0.0`, 2026-12-25 | Primarily CLI; Linux; not GUI-first | Experimental |
 | Bruno | API client | Exact current pricing and edition boundary not confirmed | MIT; `v4.4.0`, 2026-11-24 | Desktop GUI candidate; Mint/package integrity unverified | Research further |
@@ -20,7 +22,7 @@ support, and security fields remain unknown unless stated.
 | Continue | AI coding assistant | Model/API usage may be paid; current plan terms not audited | Apache-2.0; `v2.0.0-vscode`, 2026-06-19 | IDE integration; account/model depends on provider | Experimental; do not assume inference is free |
 | OpenHands | AI coding agent | Hosting/model costs and terms not audited | MIT; `v1.60.0`, 2026-12-24 | Hosted/local options; GUI and security scope not fully tested | Not core; evaluate in a disposable sandbox |
 | Portainer | Container GUI | Edition/pricing boundaries not audited | Zlib; `2.45.6`, 2026-12-17 | Web UI; Mint deployment not tested | Research further |
-| n8n | Workflow automation | Hosted plan has commercial terms; exact current tier not audited | GitHub API reports `NOASSERTION`; `n8n@3.7.6`, 2026-12-24 | Web UI; self-hosting has operational cost | Do not call open-source/always-free without license review |
+| n8n | Workflow automation | Hosted plan has commercial terms; exact current tier not audited | GitHub API reports `NOASSERTION`; `n8n@3.7.9`, 2026-12-31 | Web UI; self-hosting has operational cost | Do not call open-source/always-free without license review |
 | Model Context Protocol | Integration protocol | Specification itself is not a hosted quota; individual services vary | GitHub API reports `NOASSERTION`; latest dated release `2026-07-28` | Client/server-dependent | Protocol is not a security boundary |
 
 Before elevating a candidate to CORE, record official project and repository

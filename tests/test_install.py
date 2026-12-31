@@ -27,6 +27,36 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((home / ".config").exists())
 
+    def test_version_and_install_log_are_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            version = self.run_script(INSTALLER, home, "--version")
+            self.assertEqual(version.returncode, 0, version.stderr)
+            self.assertIn((ROOT / "VERSION").read_text().strip(), version.stdout)
+
+            log = home / "install.log"
+            result = self.run_script(INSTALLER, home, "--dry-run", "--log", str(log))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Dotfiles", log.read_text())
+
+    def test_local_template_component_is_opt_in_and_restorable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            result = self.run_script(INSTALLER, home, "--component", "local")
+            shell_target = home / ".config/devopsariful/local/bashrc.local.example"
+            git_target = home / ".config/devopsariful/local/gitconfig.local.example"
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                shell_target.read_bytes(),
+                (ROOT / "templates/bashrc.local.example").read_bytes(),
+            )
+            self.assertEqual(
+                git_target.read_bytes(),
+                (ROOT / "templates/gitconfig.local.example").read_bytes(),
+            )
+            backups = list(home.glob(".local/state/devopsariful-dotfiles/backups/*"))
+            self.assertEqual(len(backups), 1)
+
     def test_install_is_idempotent_and_scoped_to_home(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)

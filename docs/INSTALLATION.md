@@ -50,6 +50,23 @@ how to use them. Before changing files, restore saves the current managed
 files in a separate backup folder and reports where to find it if you need to
 undo the operation.
 
+## Component and execution modes
+
+```sh
+bash scripts/bootstrap.sh --dry-run --component shell
+bash scripts/bootstrap.sh --interactive --component git
+bash scripts/bootstrap.sh --unattended --component local
+bash scripts/install.sh --version
+bash scripts/install.sh --log "$HOME/dotfiles-install.log" --component all
+```
+
+`all` installs the essential shell and Git examples only. `local` installs
+private local override templates under
+`~/.config/devopsariful/local/`; it does not activate or add secrets.
+`--interactive` asks once before applying changes. `--unattended` is the
+default automation mode and makes no prompt. `--log` writes a local audit
+entry and refuses symlinks.
+
 ## Limits
 
 No dependency installation, offline package provisioning, graphical

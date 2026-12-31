@@ -1,0 +1,6 @@
+component	status	official_source	gui	notes
+git	research	https://github.com/git/git	optional	Candidate only; no automatic package install
+github-actions	research	https://docs.github.com/actions	browser	Acceptance authority; private usage can incur plan costs
+podman	experimental	https://podman.io	optional	Container isolation not yet Mint-tested
+bruno	research	https://github.com/usebruno/bruno	desktop	GUI candidate; edition and package integrity pending
+dbeaver-community	research	https://dbeaver.io	desktop	Community feature boundary pending
