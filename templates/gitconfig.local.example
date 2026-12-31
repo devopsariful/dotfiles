@@ -1,0 +1,6 @@
+# Local, user-specific Git settings.
+# Keep identity and signing configuration outside shared dotfiles examples.
+# Example:
+# [user]
+#   name = "Your Name"
+#   email = "your-private-email@example.invalid"

@@ -1,0 +1,5 @@
+# Local, user-specific Bash settings. Never put secrets in this file.
+# Copy to a private override name and source it explicitly from a Bash
+# configuration only after reviewing the target shell setup.
+
+# export DEVOPSARIFUL_ENVIRONMENT="personal"
